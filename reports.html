@@ -6,8 +6,8 @@
   <title>Required Reports - IPMH</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="favicon.svg" />
-  <link rel="stylesheet" href="css/global.css?v=mobile-scroll-20261130" />
-  <link rel="stylesheet" href="css/pages.css?v=mobile-scroll-20261130" />
+  <link rel="stylesheet" href="css/global.css?v=sidebar-fix-20261130" />
+  <link rel="stylesheet" href="css/pages.css?v=reports-fields-20261130" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -44,28 +44,46 @@
   </div>
 
   <div class="card reports-query-card">
-    <div class="filter-bar reports-filter-bar">
-      <select id="queryNo">
-        <option value="1">1) Consultants and their team doctors</option>
-        <option value="2">2) Wards with sisters, care units, in-charge nurses</option>
-        <option value="3">3) Patients with complaints and treatments</option>
-        <option value="4">4) Junior houseman, patients, and care-unit nurse</option>
-        <option value="5">5) Consultants with unique specialty</option>
-        <option value="6">6) Complaint+treatment+doctor experience</option>
-        <option value="7">7) Patients with more than one complaint</option>
-        <option value="8">8) Patients grouped by treatment within complaint</option>
-        <option value="9">9) Performance history for doctor</option>
-        <option value="10">10) Full medical details for patient</option>
-        <option value="11">11) Treatments for complaint between dates</option>
-        <option value="12">12) Staff positions and count</option>
-      </select>
-      <input type="number" id="doctorNo" placeholder="doctor_no (q9)" />
-      <input type="number" id="patientNo" placeholder="patient_no (q10)" />
-      <input type="text" id="complaintCode" placeholder="complaint_code (q11)" />
-      <input type="date" id="fromDate" />
-      <input type="date" id="toDate" />
+    <div class="reports-filter-bar">
+      <label class="report-field report-field-query">
+        <span class="report-field-label">Query</span>
+        <select id="queryNo">
+          <option value="1">1) Consultants and their team doctors</option>
+          <option value="2">2) Wards with sisters, care units, in-charge nurses</option>
+          <option value="3">3) Patients with complaints and treatments</option>
+          <option value="4">4) Junior houseman, patients, and care-unit nurse</option>
+          <option value="5">5) Consultants with unique specialty</option>
+          <option value="6">6) Complaint+treatment+doctor experience</option>
+          <option value="7">7) Patients with more than one complaint</option>
+          <option value="8">8) Patients grouped by treatment within complaint</option>
+          <option value="9">9) Performance history for doctor</option>
+          <option value="10">10) Full medical details for patient</option>
+          <option value="11">11) Treatments for complaint between dates</option>
+          <option value="12">12) Staff positions and count</option>
+        </select>
+      </label>
+      <label class="report-field">
+        <span class="report-field-label">Doctor no (q9)</span>
+        <input type="number" id="doctorNo" placeholder="e.g. 1" inputmode="numeric" />
+      </label>
+      <label class="report-field">
+        <span class="report-field-label">Patient no (q10)</span>
+        <input type="number" id="patientNo" placeholder="e.g. 5" inputmode="numeric" />
+      </label>
+      <label class="report-field">
+        <span class="report-field-label">Complaint code (q11)</span>
+        <input type="text" id="complaintCode" placeholder="e.g. C001" />
+      </label>
+      <label class="report-field">
+        <span class="report-field-label">From date (q11)</span>
+        <input type="date" id="fromDate" aria-label="From date" />
+      </label>
+      <label class="report-field">
+        <span class="report-field-label">To date (q11)</span>
+        <input type="date" id="toDate" aria-label="To date" />
+      </label>
     </div>
-    <div class="page-header-actions" style="margin-top: 1rem;">
+    <div class="page-header-actions reports-actions">
       <button class="btn btn-primary" id="runReportBtn">Run Query</button>
     </div>
   </div>
@@ -83,6 +101,6 @@
 <script src="js/api.js"></script>
 <script src="js/live-sync.js"></script>
 <script src="js/reports.js"></script>
-<script src="js/nav.js"></script>
+<script src="js/nav.js?v=sidebar-fix-20261130"></script>
 </body>
 </html>

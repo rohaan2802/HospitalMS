@@ -8,13 +8,50 @@
     else a.classList.remove('active');
   });
 
-  // mobile hamburger
+  // mobile hamburger — keep menu pinned; lock page scroll while open
   const btn = document.getElementById('hamburgerBtn');
   const sidebar = document.getElementById('sidebar');
   if(btn && sidebar){
-    btn.addEventListener('click',()=>sidebar.classList.toggle('open'));
-    document.addEventListener('click',e=>{
-      if(!sidebar.contains(e.target) && e.target!==btn) sidebar.classList.remove('open');
+    let backdrop = document.getElementById('sidebarBackdrop');
+    if(!backdrop){
+      backdrop = document.createElement('button');
+      backdrop.type = 'button';
+      backdrop.id = 'sidebarBackdrop';
+      backdrop.className = 'sidebar-backdrop';
+      backdrop.setAttribute('aria-label', 'Close menu');
+      document.body.appendChild(backdrop);
+    }
+
+    const setSidebarOpen = (open) => {
+      sidebar.classList.toggle('open', open);
+      backdrop.classList.toggle('show', open);
+      document.body.classList.toggle('sidebar-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open){
+        // freeze page so fixed sidebar doesn't drift with scroll/URL-bar
+        document.body.dataset.scrollY = String(window.scrollY || 0);
+        document.body.style.top = `-${document.body.dataset.scrollY}px`;
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+      } else {
+        const y = parseInt(document.body.dataset.scrollY || '0', 10);
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        window.scrollTo(0, y);
+      }
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSidebarOpen(!sidebar.classList.contains('open'));
+    });
+    backdrop.addEventListener('click', () => setSidebarOpen(false));
+    sidebar.querySelectorAll('a.nav-item').forEach((link) => {
+      link.addEventListener('click', () => setSidebarOpen(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') setSidebarOpen(false);
     });
   }
 
