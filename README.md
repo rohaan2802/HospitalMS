@@ -12,7 +12,7 @@ A premium, recruiter-friendly hospital management dashboard designed to present 
 
 ## Live Demo
 
-- Live app: https://hospitalms-0899b.containers.snapdeploy.app
+- Live app: (Alwaysdata URL, add after deploy)
 - GitHub repository: https://github.com/rohaan2802/Hospital-MS
 
 ## Project Overview
@@ -57,7 +57,7 @@ The application is designed to feel polished enough for a recruiter demo while s
 - Backend: PHP
 - Database: MySQL
 - Styling: custom CSS design system with responsive layout rules
-- Deployment-ready: Docker / PHP host / SnapDeploy compatible
+- Deployment-ready: PHP host / Alwaysdata compatible
 
 ## Folder Structure
 
@@ -89,17 +89,14 @@ Hospital-MS/
 │   ├── wards.js
 │   ├── complaints.js
 │   ├── reviews.js
-│   ├── reports.js
-│   └── data.js
+│   └── reports.js
 ├── sql/
 │   ├── mysql_schema.sql
-│   ├── seed_data.sql
 │   └── reports_queries.sql
 ├── docs/
 │   ├── ENTITY_MAPPING.md
 │   └── TABLE_DESCRIPTIONS.md
 ├── .env.example
-├── Dockerfile
 ├── index.html
 ├── patients.html
 ├── doctors.html
@@ -196,7 +193,7 @@ http://localhost:8000/index.html
 
 ## Deployment Notes
 
-This project is deployable in a PHP-compatible hosting environment and is designed to work cleanly in a standard demo deployment setup. It is suitable for a portfolio project or academic submission because it balances backend logic with a polished frontend presentation.
+Deploy on a PHP host such as Alwaysdata Free: PHP 8.3, MariaDB/MySQL, and `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` set as environment variables. It is suitable for a portfolio project or academic submission because it balances backend logic with a polished frontend presentation.
 
 ## Reports and Query Coverage
 

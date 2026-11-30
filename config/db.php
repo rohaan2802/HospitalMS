@@ -21,13 +21,14 @@ function getConnection(): PDO
     ];
     $sslCaContent = getenv('DB_SSL_CA_CONTENT') ?: '';
     $sslCa = getenv('DB_SSL_CA') ?: '';
-    $bundledCa = dirname(__DIR__) . '/certs/aiven-ca.pem';
-    if ($sslCaContent !== '') {
-        $sslCa = sys_get_temp_dir() . '/aiven-ca.pem';
+    $sslOverride = strtolower((string) (getenv('DB_SSL') ?: ''));
+    if ($sslOverride === '0' || $sslOverride === 'false' || $sslOverride === 'off') {
+        $sslCaContent = '';
+        $sslCa = '';
+    } elseif ($sslCaContent !== '') {
+        $sslCa = sys_get_temp_dir() . '/db-ssl-ca.pem';
         file_put_contents($sslCa, $sslCaContent, LOCK_EX);
         chmod($sslCa, 0600);
-    } elseif ($sslCa === '' && is_file($bundledCa)) {
-        $sslCa = $bundledCa;
     } elseif ($sslCa !== '' && !preg_match('/^(?:[A-Za-z]:[\\\\\\/]|\\\\\\\\|\\/)/', $sslCa)) {
         $sslCa = dirname(__DIR__) . '/' . ltrim($sslCa, '\\/');
     }

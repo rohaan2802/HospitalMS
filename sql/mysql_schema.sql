@@ -1,5 +1,5 @@
--- MySQL 8+ schema and demo data for Aiven MySQL.
--- Run this file against the database selected in Aiven's connection details.
+-- MySQL 8+ / MariaDB schema and demo data.
+-- Run this file against the database named in your DB_NAME environment variable.
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS performance_review;
 DROP TABLE IF EXISTS doctor_experience;
