@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital_MS | Project case study</title>
+<meta name="description" content="Hospital management database project, PHP API, MySQL schema and 24 live browser captures.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portfolio/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hospital-case-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<script src="portfolio/main.js" defer>
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="#top">✚ Hospital_MS</a>
+<nav id="nav" aria-label="Sections">
+<a href="#top">Home</a>
+<a href="#links">Links</a>
+<a href="#contents">Contents</a>
+<a href="#overview">Overview</a>
+<a href="#inside">Features</a>
+<a href="#architecture">Architecture</a>
+<a href="#model">Data</a>
+<a href="#setup">Setup</a>
+<a href="#demo">Demo</a>
+<a href="#results">Results</a>
+<a href="#limits">Limits</a>
+<a href="#gallery">Figures</a>
+<a href="#author">Author</a>
+</nav>
+<button id="theme" type="button" aria-label="Switch theme">
+</button>
+<button id="menu" type="button" aria-label="Open menu" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg>
+</button>
+</header>
+<main id="main">
+<section class="hero">
+<div>
+<p class="eyebrow">Database lab · PHP + MySQL</p>
+<h1>Hospital operations, from schema to screen.</h1>
+<p>Explore the relational model, working application files and recorded evidence for a multi-page hospital management project.</p>
+<div class="badges">
+<a href="../api/patients.php">
+<img src="https://img.shields.io/badge/PHP-API-176c66?logo=php&logoColor=white" alt="PHP">
+</a>
+<a href="../sql/mysql_schema.sql">
+<img src="https://img.shields.io/badge/MySQL-Seeded_schema-176c66?logo=mysql&logoColor=white" alt="MySQL">
+</a>
+<a href="../config/db.php">
+<img src="https://img.shields.io/badge/PDO-Prepared_queries-176c66?logo=php&logoColor=white" alt="PDO">
+</a>
+<a href="../js/api.js">
+<img src="https://img.shields.io/badge/JavaScript-Frontend-176c66?logo=javascript&logoColor=white" alt="JavaScript">
+</a>
+<a href="https://rohaan2802.github.io/Hospital_MS/">
+<img src="https://img.shields.io/badge/Pages-Case_study-176c66?logo=githubpages&logoColor=white" alt="Pages">
+</a>
+<a href="https://github.com/rohaan2802/Hospital_MS">
+<img src="https://img.shields.io/badge/GitHub-Repository-176c66?logo=github&logoColor=white" alt="Source">
+</a>
+<a href="#gallery">
+<img src="https://img.shields.io/badge/Figures-24-176c66?logo=image&logoColor=white" alt="Figures">
+</a>
+<a href="https://rohaan2802.alwaysdata.net/index.html">
+<img src="https://img.shields.io/badge/Live-Application-176c66?logo=googlechrome&logoColor=white" alt="Live demo">
+</a>
+<a href="../docs/archive/entity_relationship_diagram.drawio">
+<img src="https://img.shields.io/badge/ER-Editable_diagram-176c66?logo=diagramsdotnet&logoColor=white" alt="ER diagram">
+</a>
+<a href="../docs/live_captures/capture_manifest.json">
+<img src="https://img.shields.io/badge/Captures-24_live-176c66?logo=googlechrome&logoColor=white" alt="Captures">
+</a>
+<a href="../api/reports.php">
+<img src="https://img.shields.io/badge/Reports-12_queries-176c66?logo=chartdotjs&logoColor=white" alt="Reports">
+</a>
+<a href="../docs/verification.md">
+<img src="https://img.shields.io/badge/Checks-Verified-176c66?logo=githubactions&logoColor=white" alt="Verified">
+</a>
+<a href="../Hospital_MS.code-workspace">
+<img src="https://img.shields.io/badge/VS_Code-Workspace-176c66?logo=visualstudiocode&logoColor=white" alt="Workspace">
+</a>
+</div>
+<a class="button" href="#gallery">Explore 24 figures</a>
+</div>
+<img src="portfolio/preview/01_index_1_live_v5.png" width="960" height="600" alt="Recorded desktop dashboard">
+</section>
+<section id="links">
+<h2>Live Links</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository</td>
+<td>
+<a href="https://github.com/rohaan2802/Hospital_MS">https://github.com/rohaan2802/Hospital_MS</a>
+</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>
+<a href="https://rohaan2802.github.io/Hospital_MS/">https://rohaan2802.github.io/Hospital_MS/</a>
+</td>
+</tr>
+<tr>
+<td>Live application</td>
+<td>
+<a href="https://rohaan2802.alwaysdata.net/index.html">https://rohaan2802.alwaysdata.net/index.html</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="contents">
+<h2>Contents</h2>
+<ol>
+<li>
+<a href="#overview">Overview</a>
+</li>
+<li>
+<a href="#inside">What’s Inside</a>
+</li>
+<li>
+<a href="#architecture">Project Breakdown</a>
+</li>
+<li>
+<a href="#model">Data Model</a>
+</li>
+<li>
+<a href="#setup">Setup</a>
+</li>
+<li>
+<a href="#demo">Demo Walkthrough</a>
+</li>
+<li>
+<a href="#results">Saved Results and Verification</a>
+</li>
+<li>
+<a href="#limits">Limitations</a>
+</li>
+<li>
+<a href="#gallery">Evidence Gallery</a>
+</li>
+<li>
+<a href="#author">About the Author</a>
+</li>
+</ol>
+</section>
+<section id="overview">
+<h2>Overview</h2>
+<p>Ivor Paine Memorial Hospital is a database lab project presented as a responsive hospital operations app. The application accepts form input for patient admissions, staff records, complaints, treatments and reviews. Its maintained path contains eight operational pages, a PHP API, and a seeded MySQL model with 14 tables. The Reports workspace exposes 12 read-only queries; the case study records 24 captures from the deployed application.</p>
+<div class="stat-grid">
+<div>
+<strong>8</strong>
+<span>Workspaces</span>
+</div>
+<div>
+<strong>14</strong>
+<span>MySQL tables</span>
+</div>
+<div>
+<strong>12</strong>
+<span>Report queries</span>
+</div>
+<div>
+<strong>24</strong>
+<span>Live captures</span>
+</div>
+</div>
+</section>
+<section id="inside">
+<h2>What’s Inside</h2>
+<p>The root HTML, CSS and JavaScript files make up the browser application. The api/ endpoints and config/db.php supply JSON responses through PDO. The sql/mysql_schema.sql file creates and seeds the current MySQL model. The docs/ folder contains entity notes, archived coursework, a recruiter guide, capture provenance and this static case study. The PHP app and the static case study serve different purposes and have different runtime requirements.</p>
+<p>
+<a href="PROJECT_GUIDE.md">Project guide</a> · <a href="../Hospital_MS.code-workspace">VS Code workspace</a> · <a href="../js/api.js">API helper</a> · <a href="../tools/generate_portfolio.py">Case-study builder</a> · <a href="../sql/mysql_schema.sql">Schema</a> · <a href="archive/README.md">Archive index</a>
+</p>
+</section>
+<section id="architecture">
+<h2>Project Breakdown</h2>
+<p>Page controllers call relative JSON endpoints through js/api.js. PHP endpoints connect through config/db.php and use PDO prepared statements for database operations. Read-only sample responses allow a static preview when PHP is absent, with a visible sample-data notice. Failed POST, PUT and DELETE calls report errors instead of success. The current MySQL report logic lives in api/reports.php; the archived SQL Server style query file is reference material.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Workspace</th>
+<th>Browser page</th>
+<th>PHP endpoint</th>
+<th>Main task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>
+<a href="../index.html">index.html</a>
+</td>
+<td>
+<a href="../api/dashboard.php">dashboard.php</a>
+</td>
+<td>Occupancy, staffing and recent admissions</td>
+</tr>
+<tr>
+<td>Patients</td>
+<td>
+<a href="../patients.html">patients.html</a>
+</td>
+<td>
+<a href="../api/patients.php">patients.php</a>
+</td>
+<td>Admissions, assignments and records</td>
+</tr>
+<tr>
+<td>Doctors</td>
+<td>
+<a href="../doctors.html">doctors.html</a>
+</td>
+<td>
+<a href="../api/doctors.php">doctors.php</a>
+</td>
+<td>Team membership and consultant links</td>
+</tr>
+<tr>
+<td>Nurses</td>
+<td>
+<a href="../nurses.html">nurses.html</a>
+</td>
+<td>
+<a href="../api/nurses.php">nurses.php</a>
+</td>
+<td>Ward and care-unit assignments</td>
+</tr>
+<tr>
+<td>Wards</td>
+<td>
+<a href="../wards.html">wards.html</a>
+</td>
+<td>
+<a href="../api/wards.php">wards.php</a>
+</td>
+<td>Beds and ward capacity</td>
+</tr>
+<tr>
+<td>Complaints</td>
+<td>
+<a href="../complaints.html">complaints.html</a>
+</td>
+<td>
+<a href="../api/complaints.php">complaints.php</a>
+</td>
+<td>Complaints and treatments</td>
+</tr>
+<tr>
+<td>Reviews</td>
+<td>
+<a href="../reviews.html">reviews.html</a>
+</td>
+<td>
+<a href="../api/reviews.php">reviews.php</a>
+</td>
+<td>Doctor performance history</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>
+<a href="../reports.html">reports.html</a>
+</td>
+<td>
+<a href="../api/reports.php">reports.php</a>
+</td>
+<td>Twelve read-only report queries</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Request flow</h3>
+<ol>
+<li>Browser page collects input and calls <code>js/api.js</code>.</li>
+<li>PHP endpoint validates the request and connects through <code>config/db.php</code>.</li>
+<li>MySQL rows return as JSON; the page controller renders data or an error.</li>
+</ol>
+<h3>API request behavior</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Used for</th>
+<th>Observed contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>Lists, lookup metadata and reports</td>
+<td>Read-only sample data is labelled when the API cannot be reached</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>Create patients, staff, treatments and reviews</td>
+<td>A failed request raises an error; no false success is shown</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>Update supported patient, staff and review records</td>
+<td>The endpoint returns JSON after the database operation</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Remove supported records</td>
+<td>The endpoint handles related rows where the implementation requires it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="model">
+<h2>Data Model</h2>
+<p>The schema groups 14 tables into clinical areas, staff subtypes, capacity, patient care and performance history. Foreign keys connect wards to specialties, staff to doctor and nurse roles, doctors to consultant teams, patients to beds and care units, and treatments to complaints. A unique bed assignment and date checks express important rules. The bundled INSERT statements are educational sample data, not production patient records.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tables</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clinical areas</td>
+<td>
+<code>specialty, ward</code>
+</td>
+<td>Specialty and ward ownership</td>
+</tr>
+<tr>
+<td>People</td>
+<td>
+<code>staff, doctor, consultant, nurse</code>
+</td>
+<td>Staff identities and role-specific records</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>
+<code>care_unit, bed</code>
+</td>
+<td>Ward placement and bed availability</td>
+</tr>
+<tr>
+<td>Patient care</td>
+<td>
+<code>patient, complaint, treatment, patient_complaint_treatment</code>
+</td>
+<td>Admission and treatment timeline</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>
+<code>doctor_experience, performance_review</code>
+</td>
+<td>Experience and periodic reviews</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Key constraints</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Schema area</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unique specialty name</td>
+<td>specialty.specialty_name</td>
+<td>Prevents duplicate specialty labels</td>
+</tr>
+<tr>
+<td>Ward ownership</td>
+<td>ward.specialty_id</td>
+<td>References the specialty table</td>
+</tr>
+<tr>
+<td>Patient bed assignment</td>
+<td>patient.bed_no</td>
+<td>Unique and references an existing bed</td>
+</tr>
+<tr>
+<td>Date order</td>
+<td>patient and treatment dates</td>
+<td>Discharge or end dates cannot precede start dates</td>
+</tr>
+<tr>
+<td>Role categories</td>
+<td>doctor.position and nurse.nurse_type</td>
+<td>CHECK constraints restrict supported values</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
+<a href="ENTITY_MAPPING.md">Entity mapping</a> · <a href="TABLE_DESCRIPTIONS.md">Table descriptions</a> · <a href="archive/entity_relationship_diagram.drawio">Editable ER diagram</a>
+</p>
+</section>
+<section id="setup">
+<h2>Setup</h2>
+<p>Install PHP 8 with PDO MySQL and MySQL 8. Create an empty hospitaldb database, import sql/mysql_schema.sql, then set DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD in the PowerShell session. The .env.example file is a reference; the app does not load it automatically. Run ./run.ps1 and open http://localhost:8000 for the PHP application. The separate static case study is docs/index.html and can be opened directly or served from GitHub Pages.</p>
+<pre>mysql -u YOUR_USER -p -e &#x27;CREATE DATABASE hospitaldb CHARACTER SET utf8mb4&#x27;
+mysql -u YOUR_USER -p hospitaldb -e &#x27;source sql/mysql_schema.sql&#x27;
+$env:DB_NAME = &#x27;hospitaldb&#x27;
+$env:DB_USER = &#x27;YOUR_USER&#x27;
+$env:DB_PASSWORD = &#x27;YOUR_PASSWORD&#x27;
+./run.ps1</pre>
+<p>For the case-study builder and browser checks, install <a href="../requirements-portfolio.txt">the tested Python dependencies</a>. The browser check uses Microsoft Edge. Run <code>python tools/generate_portfolio.py</code> to rebuild the gallery.</p>
+</section>
+<section id="demo">
+<h2>Demo Walkthrough</h2>
+<p>The demo begins with occupancy and staffing on Dashboard, moves to the admission form and assignment controls on Patients, then compares staff and care workflows. It ends with two distinct Reports outputs: Q1 consultant teams and Q12 staff position counts. The walkthrough below states the action and observable result for each step. If PHP is unavailable locally, the app labels sample data and refuses writes.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Workspace</th>
+<th>Observable result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dashboard</td>
+<td>Inspect occupancy, staffing and recent activity</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Patients</td>
+<td>Open the admission form and inspect ward, bed and doctor controls</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Doctors and Nurses</td>
+<td>Compare team membership and ward assignments</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Complaints and Reviews</td>
+<td>Inspect treatment and performance workflows</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reports</td>
+<td>Compare Q1 consultant/team rows with Q12 staff position counts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="results">
+<h2>Saved Results and Verification</h2>
+<p>The repository contains 24 distinct browser captures from the deployed Alwaysdata application: desktop, mobile and workflow states for all eight pages. The Complaints captures show a code lookup, a mobile treatment lookup and a treatment form. The Reports captures show Q1 consultant teams and Q12 staff counts. Each live page returned HTTP 200 during capture. Full images preserve the source pixels; focused previews, titles and order match in the README and case study.</p>
+<p>
+<a href="verification.md">Verification details</a> · <a href="live_captures/capture_manifest.json">Capture manifest</a> · <a href="../tools/capture_live.py">Capture script</a>
+</p>
+<h3>Report queries</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Consultants and their team doctors</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Wards with sisters, care units and in-charge nurses</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Patients with complaints and treatments</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Junior houseman, patients and care-unit nurse</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Consultants with unique specialty</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Complaint, treatment and doctor experience</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>Patients with more than one complaint</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>Patients grouped by treatment within complaint</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>Performance history for doctor</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>Full medical details for patient</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>Treatments for complaint between dates</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>Staff positions and count</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Report inputs</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Queries</th>
+<th>Input</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1–Q8 and Q12</td>
+<td>Query number</td>
+<td>No additional filter is required</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>Doctor number</td>
+<td>Performance history for one doctor</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>Patient number</td>
+<td>Medical details for one patient</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>Complaint code and date range</td>
+<td>Treatments started during the selected period</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Saved outputs</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Location</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw browser evidence</td>
+<td>docs/live_captures/</td>
+<td>24 original captures and an HTTP-status manifest</td>
+</tr>
+<tr>
+<td>Recruiter figures</td>
+<td>docs/portfolio/full/ and preview/</td>
+<td>24 complete 1440 × 900 images and 24 focused 960 × 600 previews</td>
+</tr>
+<tr>
+<td>Static case study</td>
+<td>docs/index.html</td>
+<td>Responsive page with searchable gallery and source links</td>
+</tr>
+<tr>
+<td>Verification record</td>
+<td>docs/verification.md</td>
+<td>Checks, results and stated limits of local verification</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="limits">
+<h2>Limitations</h2>
+<p>GitHub Pages serves only the case study; it cannot run PHP or MySQL. The application has a disabled auth endpoint and a no-op requireAuth(), so deploy only for a controlled demo until authentication and access controls are implemented. Browser fallback GET data is illustrative and is not a database snapshot. The original report_queries.sql uses SQL Server GO syntax and is not the active MySQL import.</p>
+<h3>Deployment boundaries</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Current behavior</th>
+<th>Practical implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>The current requireAuth() path does not enforce access</td>
+<td>Use only as a controlled educational demo</td>
+</tr>
+<tr>
+<td>Static hosting</td>
+<td>GitHub Pages cannot execute PHP or MySQL</td>
+<td>Serve the application on a PHP/MySQL host</td>
+</tr>
+<tr>
+<td>Read fallback</td>
+<td>GET sample rows are illustrative</td>
+<td>Check the sample-data notice before treating rows as live</td>
+</tr>
+<tr>
+<td>Archived SQL</td>
+<td>Older report_queries.sql uses SQL Server GO batches</td>
+<td>Import the maintained MySQL schema and use api/reports.php</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="gallery">
+<h2>Evidence Gallery</h2>
+<p>24 screenshots captured from the deployed Alwaysdata site: desktop, mobile and interaction views across eight pages. Previews focus on working areas for readability; open a figure for the complete capture. Original page addresses are recorded in the capture manifest.</p>
+<div class="filters">
+<label>Search figures<input id="search" type="search" placeholder="Search title, source or topic">
+</label>
+<label>Category<select id="category">
+<option>All</option>
+<option>dashboard</option>
+<option>patients</option>
+<option>doctors</option>
+<option>nurses</option>
+<option>wards</option>
+<option>complaints</option>
+<option>reviews</option>
+<option>reports</option>
+</select>
+</label>
+</div>
+<p id="count" aria-live="polite">
+</p>
+<div class="gallery">
+<figure data-category="dashboard">
+<button class="capture" type="button" data-index="0" aria-label="Open full image of Dashboard — desktop overview">
+<img src="portfolio/preview/01_index_1_live_v5.png" width="960" height="600" loading="lazy" alt="Dashboard — desktop overview">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Dashboard — desktop overview</h3>
+<figcaption>Live dashboard page at 1440 × 900. The preview focuses on the workspace; the full image includes the whole page.</figcaption>
+</figure>
+<figure data-category="dashboard">
+<button class="capture" type="button" data-index="1" aria-label="Open full image of Dashboard — mobile layout">
+<img src="portfolio/preview/02_index_2_live_v5.png" width="960" height="600" loading="lazy" alt="Dashboard — mobile layout">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Dashboard — mobile layout</h3>
+<figcaption>Live dashboard page at 390 × 844. The preview magnifies the top controls; the full image preserves the complete viewport.</figcaption>
+</figure>
+<figure data-category="dashboard">
+<button class="capture" type="button" data-index="2" aria-label="Open full image of Dashboard — interaction">
+<img src="portfolio/preview/03_index_3_live_v5.png" width="960" height="600" loading="lazy" alt="Dashboard — interaction">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Dashboard — interaction</h3>
+<figcaption>Live dashboard page showing the dashboard lower section. The full image preserves the 1440 × 900 view.</figcaption>
+</figure>
+<figure data-category="patients">
+<button class="capture" type="button" data-index="3" aria-label="Open full image of Patients — desktop overview">
+<img src="portfolio/preview/04_patients_1_live_v5.png" width="960" height="600" loading="lazy" alt="Patients — desktop overview">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Patients — desktop overview</h3>
+<figcaption>Live patients page at 1440 × 900. The preview focuses on the workspace; the full image includes the whole page.</figcaption>
+</figure>
+<figure data-category="patients">
+<button class="capture" type="button" data-index="4" aria-label="Open full image of Patients — mobile layout">
+<img src="portfolio/preview/05_patients_2_live_v5.png" width="960" height="600" loading="lazy" alt="Patients — mobile layout">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Patients — mobile layout</h3>
+<figcaption>Live patients page at 390 × 844. The preview magnifies the top controls; the full image preserves the complete viewport.</figcaption>
+</figure>
+<figure data-category="patients">
+<button class="capture" type="button" data-index="5" aria-label="Open full image of Patients — interaction">
+<img src="portfolio/preview/06_patients_3_live_v5.png" width="960" height="600" loading="lazy" alt="Patients — interaction">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Patients — interaction</h3>
+<figcaption>Live patients page showing the new patient form. The full image preserves the 1440 × 900 view.</figcaption>
+</figure>
+<figure data-category="doctors">
+<button class="capture" type="button" data-index="6" aria-label="Open full image of Doctors — desktop overview">
+<img src="portfolio/preview/07_doctors_1_live_v5.png" width="960" height="600" loading="lazy" alt="Doctors — desktop overview">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Doctors — desktop overview</h3>
+<figcaption>Live doctors page at 1440 × 900. The preview focuses on the workspace; the full image includes the whole page.</figcaption>
+</figure>
+<figure data-category="doctors">
+<button class="capture" type="button" data-index="7" aria-label="Open full image of Doctors — mobile layout">
+<img src="portfolio/preview/08_doctors_2_live_v5.png" width="960" height="600" loading="lazy" alt="Doctors — mobile layout">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Doctors — mobile layout</h3>
+<figcaption>Live doctors page at 390 × 844. The preview magnifies the top controls; the full image preserves the complete viewport.</figcaption>
+</figure>
+<figure data-category="doctors">
+<button class="capture" type="button" data-index="8" aria-label="Open full image of Doctors — interaction">
+<img src="portfolio/preview/09_doctors_3_live_v5.png" width="960" height="600" loading="lazy" alt="Doctors — interaction">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Doctors — interaction</h3>
+<figcaption>Live doctors page showing the new doctor form. The full image preserves the 1440 × 900 view.</figcaption>
+</figure>
+<figure data-category="nurses">
+<button class="capture" type="button" data-index="9" aria-label="Open full image of Nurses — desktop overview">
+<img src="portfolio/preview/10_nurses_1_live_v5.png" width="960" height="600" loading="lazy" alt="Nurses — desktop overview">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Nurses — desktop overview</h3>
+<figcaption>Live nurses page at 1440 × 900. The preview focuses on the workspace; the full image includes the whole page.</figcaption>
+</figure>
+<figure data-category="nurses">
+<button class="capture" type="button" data-index="10" aria-label="Open full image of Nurses — mobile layout">
+<img src="portfolio/preview/11_nurses_2_live_v5.png" width="960" height="600" loading="lazy" alt="Nurses — mobile layout">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Nurses — mobile layout</h3>
+<figcaption>Live nurses page at 390 × 844. The preview magnifies the top controls; the full image preserves the complete viewport.</figcaption>
+</figure>
+<figure data-category="nurses">
+<button class="capture" type="button" data-index="11" aria-label="Open full image of Nurses — interaction">
+<img src="portfolio/preview/12_nurses_3_live_v5.png" width="960" height="600" loading="lazy" alt="Nurses — interaction">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Nurses — interaction</h3>
+<figcaption>Live nurses page showing the new nurse form. The full image preserves the 1440 × 900 view.</figcaption>
+</figure>
+<figure data-category="wards">
+<button class="capture" type="button" data-index="12" aria-label="Open full image of Wards — desktop overview">
+<img src="portfolio/preview/13_wards_1_live_v5.png" width="960" height="600" loading="lazy" alt="Wards — desktop overview">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Wards — desktop overview</h3>
+<figcaption>Live wards page at 1440 × 900. The preview focuses on the workspace; the full image includes the whole page.</figcaption>
+</figure>
+<figure data-category="wards">
+<button class="capture" type="button" data-index="13" aria-label="Open full image of Wards — mobile layout">
+<img src="portfolio/preview/14_wards_2_live_v5.png" width="960" height="600" loading="lazy" alt="Wards — mobile layout">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Wards — mobile layout</h3>
+<figcaption>Live wards page at 390 × 844. The preview magnifies the top controls; the full image preserves the complete viewport.</figcaption>
+</figure>
+<figure data-category="wards">
+<button class="capture" type="button" data-index="14" aria-label="Open full image of Wards — interaction">
+<img src="portfolio/preview/15_wards_3_live_v5.png" width="960" height="600" loading="lazy" alt="Wards — interaction">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Wards — interaction</h3>
+<figcaption>Live wards page showing the ward details lower section. The full image preserves the 1440 × 900 view.</figcaption>
+</figure>
+<figure data-category="complaints">
+<button class="capture" type="button" data-index="15" aria-label="Open full image of Complaints — code lookup">
+<img src="portfolio/preview/16_complaints_1_live_v5.png" width="960" height="600" loading="lazy" alt="Complaints — code lookup">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Complaints — code lookup</h3>
+<figcaption>Live Complaints &amp; Treatments workspace showing complaint codes, descriptions and occurrence counts. Open the full image for the complete capture.</figcaption>
+</figure>
+<figure data-category="complaints">
+<button class="capture" type="button" data-index="16" aria-label="Open full image of Complaints — mobile treatment lookup">
+<img src="portfolio/preview/17_complaints_2_live_v5.png" width="960" height="600" loading="lazy" alt="Complaints — mobile treatment lookup">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Complaints — mobile treatment lookup</h3>
+<figcaption>Live Complaints &amp; Treatments workspace showing treatment codes and descriptions in a narrow layout. Open the full image for the complete capture.</figcaption>
+</figure>
+<figure data-category="complaints">
+<button class="capture" type="button" data-index="17" aria-label="Open full image of Complaints — log treatment form">
+<img src="portfolio/preview/18_complaints_3_live_v5.png" width="960" height="600" loading="lazy" alt="Complaints — log treatment form">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Complaints — log treatment form</h3>
+<figcaption>Live Complaints &amp; Treatments workspace showing patient, complaint, treatment, doctor and date fields. Open the full image for the complete capture.</figcaption>
+</figure>
+<figure data-category="reviews">
+<button class="capture" type="button" data-index="18" aria-label="Open full image of Reviews — desktop overview">
+<img src="portfolio/preview/19_reviews_1_live_v5.png" width="960" height="600" loading="lazy" alt="Reviews — desktop overview">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Reviews — desktop overview</h3>
+<figcaption>Live reviews page at 1440 × 900. The preview focuses on the workspace; the full image includes the whole page.</figcaption>
+</figure>
+<figure data-category="reviews">
+<button class="capture" type="button" data-index="19" aria-label="Open full image of Reviews — mobile layout">
+<img src="portfolio/preview/20_reviews_2_live_v5.png" width="960" height="600" loading="lazy" alt="Reviews — mobile layout">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Reviews — mobile layout</h3>
+<figcaption>Live reviews page at 390 × 844. The preview magnifies the top controls; the full image preserves the complete viewport.</figcaption>
+</figure>
+<figure data-category="reviews">
+<button class="capture" type="button" data-index="20" aria-label="Open full image of Reviews — interaction">
+<img src="portfolio/preview/21_reviews_3_live_v5.png" width="960" height="600" loading="lazy" alt="Reviews — interaction">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Reviews — interaction</h3>
+<figcaption>Live reviews page showing the new review form. The full image preserves the 1440 × 900 view.</figcaption>
+</figure>
+<figure data-category="reports">
+<button class="capture" type="button" data-index="21" aria-label="Open full image of Reports — consultant teams">
+<img src="portfolio/preview/22_reports_1_live_v5.png" width="960" height="600" loading="lazy" alt="Reports — consultant teams">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Reports — consultant teams</h3>
+<figcaption>Live Q1 result listing consultants, team doctors, specialties and join dates. The complete page is in the full image.</figcaption>
+</figure>
+<figure data-category="reports">
+<button class="capture" type="button" data-index="22" aria-label="Open full image of Reports — mobile layout">
+<img src="portfolio/preview/23_reports_2_live_v5.png" width="960" height="600" loading="lazy" alt="Reports — mobile layout">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Reports — mobile layout</h3>
+<figcaption>Live reports page at 390 × 844. The preview magnifies the top controls; the full image preserves the complete viewport.</figcaption>
+</figure>
+<figure data-category="reports">
+<button class="capture" type="button" data-index="23" aria-label="Open full image of Reports — staff position counts">
+<img src="portfolio/preview/24_reports_3_live_v5.png" width="960" height="600" loading="lazy" alt="Reports — staff position counts">
+<span class="capture-action" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg> View full size</span>
+</button>
+<h3>Reports — staff position counts</h3>
+<figcaption>Live Q12 result showing staff positions and counts, distinct from the Q1 team report. The full image preserves the complete table.</figcaption>
+</figure>
+</div>
+<p id="empty" hidden>No matching figures.</p>
+</section>
+<section id="author">
+<h2>About the Author</h2>
+<p>Mohammad Rohaan · BS Computer Science, FAST-NUCES. This project connects database design with a practical browser interface and documents what can be reproduced from the local files.</p>
+<p>
+<a href="https://github.com/rohaan2802">GitHub profile</a> · <a href="PROJECT_GUIDE.md">Project guide</a>
+</p>
+</section>
+<footer>
+<strong>Mohammad Rohaan</strong>
+<p>BS Computer Science · FAST-NUCES</p>
+<a href="https://github.com/rohaan2802/Hospital_MS">Project source</a>
+</footer>
+</main>
+<button id="back-top" type="button" aria-label="Back to top" hidden>
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M12 1.5 1.5 12h5.25v10.5h10.5V12h5.25L12 1.5Z"/>
+</svg>
+</button>
+<dialog id="viewer" aria-labelledby="viewer-title">
+<div class="controls">
+<button id="previous" type="button" aria-label="Previous figure">←</button>
+<button id="zoom" type="button" aria-pressed="false">Zoom</button>
+<a id="full" target="_blank" rel="noopener">Full image</a>
+<button id="next" type="button" aria-label="Next figure">→</button>
+<button id="close" type="button" aria-label="Close">×</button>
+</div>
+<div class="image-wrap">
+<img id="viewer-image" alt="">
+</div>
+<h2 id="viewer-title">
+</h2>
+<p id="viewer-caption">
+</p>
+</dialog>
+<script type="application/json" id="figure-data">[{"title": "Dashboard \u2014 desktop overview", "source": "https://rohaan2802.alwaysdata.net/index.html", "category": "dashboard", "caption": "Live dashboard page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.", "full": "portfolio/full/01_index_1_live_v5.png", "preview": "portfolio/preview/01_index_1_live_v5.png"}, {"title": "Dashboard \u2014 mobile layout", "source": "https://rohaan2802.alwaysdata.net/index.html", "category": "dashboard", "caption": "Live dashboard page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.", "full": "portfolio/full/02_index_2_live_v5.png", "preview": "portfolio/preview/02_index_2_live_v5.png"}, {"title": "Dashboard \u2014 interaction", "source": "https://rohaan2802.alwaysdata.net/index.html", "category": "dashboard", "caption": "Live dashboard page showing the dashboard lower section. The full image preserves the 1440 \u00d7 900 view.", "full": "portfolio/full/03_index_3_live_v5.png", "preview": "portfolio/preview/03_index_3_live_v5.png"}, {"title": "Patients \u2014 desktop overview", "source": "https://rohaan2802.alwaysdata.net/patients.html", "category": "patients", "caption": "Live patients page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.", "full": "portfolio/full/04_patients_1_live_v5.png", "preview": "portfolio/preview/04_patients_1_live_v5.png"}, {"title": "Patients \u2014 mobile layout", "source": "https://rohaan2802.alwaysdata.net/patients.html", "category": "patients", "caption": "Live patients page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.", "full": "portfolio/full/05_patients_2_live_v5.png", "preview": "portfolio/preview/05_patients_2_live_v5.png"}, {"title": "Patients \u2014 interaction", "source": "https://rohaan2802.alwaysdata.net/patients.html", "category": "patients", "caption": "Live patients page showing the new patient form. The full image preserves the 1440 \u00d7 900 view.", "full": "portfolio/full/06_patients_3_live_v5.png", "preview": "portfolio/preview/06_patients_3_live_v5.png"}, {"title": "Doctors \u2014 desktop overview", "source": "https://rohaan2802.alwaysdata.net/doctors.html", "category": "doctors", "caption": "Live doctors page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.", "full": "portfolio/full/07_doctors_1_live_v5.png", "preview": "portfolio/preview/07_doctors_1_live_v5.png"}, {"title": "Doctors \u2014 mobile layout", "source": "https://rohaan2802.alwaysdata.net/doctors.html", "category": "doctors", "caption": "Live doctors page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.", "full": "portfolio/full/08_doctors_2_live_v5.png", "preview": "portfolio/preview/08_doctors_2_live_v5.png"}, {"title": "Doctors \u2014 interaction", "source": "https://rohaan2802.alwaysdata.net/doctors.html", "category": "doctors", "caption": "Live doctors page showing the new doctor form. The full image preserves the 1440 \u00d7 900 view.", "full": "portfolio/full/09_doctors_3_live_v5.png", "preview": "portfolio/preview/09_doctors_3_live_v5.png"}, {"title": "Nurses \u2014 desktop overview", "source": "https://rohaan2802.alwaysdata.net/nurses.html", "category": "nurses", "caption": "Live nurses page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.", "full": "portfolio/full/10_nurses_1_live_v5.png", "preview": "portfolio/preview/10_nurses_1_live_v5.png"}, {"title": "Nurses \u2014 mobile layout", "source": "https://rohaan2802.alwaysdata.net/nurses.html", "category": "nurses", "caption": "Live nurses page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.", "full": "portfolio/full/11_nurses_2_live_v5.png", "preview": "portfolio/preview/11_nurses_2_live_v5.png"}, {"title": "Nurses \u2014 interaction", "source": "https://rohaan2802.alwaysdata.net/nurses.html", "category": "nurses", "caption": "Live nurses page showing the new nurse form. The full image preserves the 1440 \u00d7 900 view.", "full": "portfolio/full/12_nurses_3_live_v5.png", "preview": "portfolio/preview/12_nurses_3_live_v5.png"}, {"title": "Wards \u2014 desktop overview", "source": "https://rohaan2802.alwaysdata.net/wards.html", "category": "wards", "caption": "Live wards page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.", "full": "portfolio/full/13_wards_1_live_v5.png", "preview": "portfolio/preview/13_wards_1_live_v5.png"}, {"title": "Wards \u2014 mobile layout", "source": "https://rohaan2802.alwaysdata.net/wards.html", "category": "wards", "caption": "Live wards page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.", "full": "portfolio/full/14_wards_2_live_v5.png", "preview": "portfolio/preview/14_wards_2_live_v5.png"}, {"title": "Wards \u2014 interaction", "source": "https://rohaan2802.alwaysdata.net/wards.html", "category": "wards", "caption": "Live wards page showing the ward details lower section. The full image preserves the 1440 \u00d7 900 view.", "full": "portfolio/full/15_wards_3_live_v5.png", "preview": "portfolio/preview/15_wards_3_live_v5.png"}, {"title": "Complaints \u2014 code lookup", "source": "https://rohaan2802.alwaysdata.net/complaints.html", "category": "complaints", "caption": "Live Complaints & Treatments workspace showing complaint codes, descriptions and occurrence counts. Open the full image for the complete capture.", "full": "portfolio/full/16_complaints_1_live_v5.png", "preview": "portfolio/preview/16_complaints_1_live_v5.png"}, {"title": "Complaints \u2014 mobile treatment lookup", "source": "https://rohaan2802.alwaysdata.net/complaints.html", "category": "complaints", "caption": "Live Complaints & Treatments workspace showing treatment codes and descriptions in a narrow layout. Open the full image for the complete capture.", "full": "portfolio/full/17_complaints_2_live_v5.png", "preview": "portfolio/preview/17_complaints_2_live_v5.png"}, {"title": "Complaints \u2014 log treatment form", "source": "https://rohaan2802.alwaysdata.net/complaints.html", "category": "complaints", "caption": "Live Complaints & Treatments workspace showing patient, complaint, treatment, doctor and date fields. Open the full image for the complete capture.", "full": "portfolio/full/18_complaints_3_live_v5.png", "preview": "portfolio/preview/18_complaints_3_live_v5.png"}, {"title": "Reviews \u2014 desktop overview", "source": "https://rohaan2802.alwaysdata.net/reviews.html", "category": "reviews", "caption": "Live reviews page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.", "full": "portfolio/full/19_reviews_1_live_v5.png", "preview": "portfolio/preview/19_reviews_1_live_v5.png"}, {"title": "Reviews \u2014 mobile layout", "source": "https://rohaan2802.alwaysdata.net/reviews.html", "category": "reviews", "caption": "Live reviews page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.", "full": "portfolio/full/20_reviews_2_live_v5.png", "preview": "portfolio/preview/20_reviews_2_live_v5.png"}, {"title": "Reviews \u2014 interaction", "source": "https://rohaan2802.alwaysdata.net/reviews.html", "category": "reviews", "caption": "Live reviews page showing the new review form. The full image preserves the 1440 \u00d7 900 view.", "full": "portfolio/full/21_reviews_3_live_v5.png", "preview": "portfolio/preview/21_reviews_3_live_v5.png"}, {"title": "Reports \u2014 consultant teams", "source": "https://rohaan2802.alwaysdata.net/reports.html", "category": "reports", "caption": "Live Q1 result listing consultants, team doctors, specialties and join dates. The complete page is in the full image.", "full": "portfolio/full/22_reports_1_live_v5.png", "preview": "portfolio/preview/22_reports_1_live_v5.png"}, {"title": "Reports \u2014 mobile layout", "source": "https://rohaan2802.alwaysdata.net/reports.html", "category": "reports", "caption": "Live reports page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.", "full": "portfolio/full/23_reports_2_live_v5.png", "preview": "portfolio/preview/23_reports_2_live_v5.png"}, {"title": "Reports \u2014 staff position counts", "source": "https://rohaan2802.alwaysdata.net/reports.html", "category": "reports", "caption": "Live Q12 result showing staff positions and counts, distinct from the Q1 team report. The full image preserves the complete table.", "full": "portfolio/full/24_reports_3_live_v5.png", "preview": "portfolio/preview/24_reports_3_live_v5.png"}]</script>
+</body>
+</html>
+

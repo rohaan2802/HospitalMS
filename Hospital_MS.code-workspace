@@ -1,0 +1,44 @@
+{
+  "folders": [
+    { "name": "Hospital_MS", "path": "." }
+  ],
+  "settings": {
+    "files.exclude": { "**/__pycache__": true, "**/*.pyc": true },
+    "search.exclude": { "docs/portfolio/full": true, "docs/portfolio/preview": true }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build case study",
+        "type": "shell",
+        "command": "python",
+        "args": ["tools/generate_portfolio.py"],
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Check API behavior",
+        "type": "shell",
+        "command": "node",
+        "args": ["tests/api-failure.test.js"],
+        "problemMatcher": []
+      },
+      {
+        "label": "Check case study in Edge",
+        "type": "shell",
+        "command": "python",
+        "args": ["tests/verify_portfolio.py"],
+        "problemMatcher": []
+      },
+      {
+        "label": "Start PHP demo",
+        "type": "shell",
+        "command": "powershell",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/run.ps1"],
+        "isBackground": true,
+        "problemMatcher": []
+      }
+    ]
+  }
+}

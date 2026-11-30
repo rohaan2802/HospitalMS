@@ -1,0 +1,194 @@
+[
+  {
+    "title": "Dashboard \u2014 desktop overview",
+    "source": "https://rohaan2802.alwaysdata.net/index.html",
+    "category": "dashboard",
+    "caption": "Live dashboard page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.",
+    "full": "portfolio/full/01_index_1_live_v5.png",
+    "preview": "portfolio/preview/01_index_1_live_v5.png"
+  },
+  {
+    "title": "Dashboard \u2014 mobile layout",
+    "source": "https://rohaan2802.alwaysdata.net/index.html",
+    "category": "dashboard",
+    "caption": "Live dashboard page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.",
+    "full": "portfolio/full/02_index_2_live_v5.png",
+    "preview": "portfolio/preview/02_index_2_live_v5.png"
+  },
+  {
+    "title": "Dashboard \u2014 interaction",
+    "source": "https://rohaan2802.alwaysdata.net/index.html",
+    "category": "dashboard",
+    "caption": "Live dashboard page showing the dashboard lower section. The full image preserves the 1440 \u00d7 900 view.",
+    "full": "portfolio/full/03_index_3_live_v5.png",
+    "preview": "portfolio/preview/03_index_3_live_v5.png"
+  },
+  {
+    "title": "Patients \u2014 desktop overview",
+    "source": "https://rohaan2802.alwaysdata.net/patients.html",
+    "category": "patients",
+    "caption": "Live patients page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.",
+    "full": "portfolio/full/04_patients_1_live_v5.png",
+    "preview": "portfolio/preview/04_patients_1_live_v5.png"
+  },
+  {
+    "title": "Patients \u2014 mobile layout",
+    "source": "https://rohaan2802.alwaysdata.net/patients.html",
+    "category": "patients",
+    "caption": "Live patients page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.",
+    "full": "portfolio/full/05_patients_2_live_v5.png",
+    "preview": "portfolio/preview/05_patients_2_live_v5.png"
+  },
+  {
+    "title": "Patients \u2014 interaction",
+    "source": "https://rohaan2802.alwaysdata.net/patients.html",
+    "category": "patients",
+    "caption": "Live patients page showing the new patient form. The full image preserves the 1440 \u00d7 900 view.",
+    "full": "portfolio/full/06_patients_3_live_v5.png",
+    "preview": "portfolio/preview/06_patients_3_live_v5.png"
+  },
+  {
+    "title": "Doctors \u2014 desktop overview",
+    "source": "https://rohaan2802.alwaysdata.net/doctors.html",
+    "category": "doctors",
+    "caption": "Live doctors page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.",
+    "full": "portfolio/full/07_doctors_1_live_v5.png",
+    "preview": "portfolio/preview/07_doctors_1_live_v5.png"
+  },
+  {
+    "title": "Doctors \u2014 mobile layout",
+    "source": "https://rohaan2802.alwaysdata.net/doctors.html",
+    "category": "doctors",
+    "caption": "Live doctors page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.",
+    "full": "portfolio/full/08_doctors_2_live_v5.png",
+    "preview": "portfolio/preview/08_doctors_2_live_v5.png"
+  },
+  {
+    "title": "Doctors \u2014 interaction",
+    "source": "https://rohaan2802.alwaysdata.net/doctors.html",
+    "category": "doctors",
+    "caption": "Live doctors page showing the new doctor form. The full image preserves the 1440 \u00d7 900 view.",
+    "full": "portfolio/full/09_doctors_3_live_v5.png",
+    "preview": "portfolio/preview/09_doctors_3_live_v5.png"
+  },
+  {
+    "title": "Nurses \u2014 desktop overview",
+    "source": "https://rohaan2802.alwaysdata.net/nurses.html",
+    "category": "nurses",
+    "caption": "Live nurses page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.",
+    "full": "portfolio/full/10_nurses_1_live_v5.png",
+    "preview": "portfolio/preview/10_nurses_1_live_v5.png"
+  },
+  {
+    "title": "Nurses \u2014 mobile layout",
+    "source": "https://rohaan2802.alwaysdata.net/nurses.html",
+    "category": "nurses",
+    "caption": "Live nurses page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.",
+    "full": "portfolio/full/11_nurses_2_live_v5.png",
+    "preview": "portfolio/preview/11_nurses_2_live_v5.png"
+  },
+  {
+    "title": "Nurses \u2014 interaction",
+    "source": "https://rohaan2802.alwaysdata.net/nurses.html",
+    "category": "nurses",
+    "caption": "Live nurses page showing the new nurse form. The full image preserves the 1440 \u00d7 900 view.",
+    "full": "portfolio/full/12_nurses_3_live_v5.png",
+    "preview": "portfolio/preview/12_nurses_3_live_v5.png"
+  },
+  {
+    "title": "Wards \u2014 desktop overview",
+    "source": "https://rohaan2802.alwaysdata.net/wards.html",
+    "category": "wards",
+    "caption": "Live wards page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.",
+    "full": "portfolio/full/13_wards_1_live_v5.png",
+    "preview": "portfolio/preview/13_wards_1_live_v5.png"
+  },
+  {
+    "title": "Wards \u2014 mobile layout",
+    "source": "https://rohaan2802.alwaysdata.net/wards.html",
+    "category": "wards",
+    "caption": "Live wards page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.",
+    "full": "portfolio/full/14_wards_2_live_v5.png",
+    "preview": "portfolio/preview/14_wards_2_live_v5.png"
+  },
+  {
+    "title": "Wards \u2014 interaction",
+    "source": "https://rohaan2802.alwaysdata.net/wards.html",
+    "category": "wards",
+    "caption": "Live wards page showing the ward details lower section. The full image preserves the 1440 \u00d7 900 view.",
+    "full": "portfolio/full/15_wards_3_live_v5.png",
+    "preview": "portfolio/preview/15_wards_3_live_v5.png"
+  },
+  {
+    "title": "Complaints \u2014 code lookup",
+    "source": "https://rohaan2802.alwaysdata.net/complaints.html",
+    "category": "complaints",
+    "caption": "Live Complaints & Treatments workspace showing complaint codes, descriptions and occurrence counts. Open the full image for the complete capture.",
+    "full": "portfolio/full/16_complaints_1_live_v5.png",
+    "preview": "portfolio/preview/16_complaints_1_live_v5.png"
+  },
+  {
+    "title": "Complaints \u2014 mobile treatment lookup",
+    "source": "https://rohaan2802.alwaysdata.net/complaints.html",
+    "category": "complaints",
+    "caption": "Live Complaints & Treatments workspace showing treatment codes and descriptions in a narrow layout. Open the full image for the complete capture.",
+    "full": "portfolio/full/17_complaints_2_live_v5.png",
+    "preview": "portfolio/preview/17_complaints_2_live_v5.png"
+  },
+  {
+    "title": "Complaints \u2014 log treatment form",
+    "source": "https://rohaan2802.alwaysdata.net/complaints.html",
+    "category": "complaints",
+    "caption": "Live Complaints & Treatments workspace showing patient, complaint, treatment, doctor and date fields. Open the full image for the complete capture.",
+    "full": "portfolio/full/18_complaints_3_live_v5.png",
+    "preview": "portfolio/preview/18_complaints_3_live_v5.png"
+  },
+  {
+    "title": "Reviews \u2014 desktop overview",
+    "source": "https://rohaan2802.alwaysdata.net/reviews.html",
+    "category": "reviews",
+    "caption": "Live reviews page at 1440 \u00d7 900. The preview focuses on the workspace; the full image includes the whole page.",
+    "full": "portfolio/full/19_reviews_1_live_v5.png",
+    "preview": "portfolio/preview/19_reviews_1_live_v5.png"
+  },
+  {
+    "title": "Reviews \u2014 mobile layout",
+    "source": "https://rohaan2802.alwaysdata.net/reviews.html",
+    "category": "reviews",
+    "caption": "Live reviews page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.",
+    "full": "portfolio/full/20_reviews_2_live_v5.png",
+    "preview": "portfolio/preview/20_reviews_2_live_v5.png"
+  },
+  {
+    "title": "Reviews \u2014 interaction",
+    "source": "https://rohaan2802.alwaysdata.net/reviews.html",
+    "category": "reviews",
+    "caption": "Live reviews page showing the new review form. The full image preserves the 1440 \u00d7 900 view.",
+    "full": "portfolio/full/21_reviews_3_live_v5.png",
+    "preview": "portfolio/preview/21_reviews_3_live_v5.png"
+  },
+  {
+    "title": "Reports \u2014 consultant teams",
+    "source": "https://rohaan2802.alwaysdata.net/reports.html",
+    "category": "reports",
+    "caption": "Live Q1 result listing consultants, team doctors, specialties and join dates. The complete page is in the full image.",
+    "full": "portfolio/full/22_reports_1_live_v5.png",
+    "preview": "portfolio/preview/22_reports_1_live_v5.png"
+  },
+  {
+    "title": "Reports \u2014 mobile layout",
+    "source": "https://rohaan2802.alwaysdata.net/reports.html",
+    "category": "reports",
+    "caption": "Live reports page at 390 \u00d7 844. The preview magnifies the top controls; the full image preserves the complete viewport.",
+    "full": "portfolio/full/23_reports_2_live_v5.png",
+    "preview": "portfolio/preview/23_reports_2_live_v5.png"
+  },
+  {
+    "title": "Reports \u2014 staff position counts",
+    "source": "https://rohaan2802.alwaysdata.net/reports.html",
+    "category": "reports",
+    "caption": "Live Q12 result showing staff positions and counts, distinct from the Q1 team report. The full image preserves the complete table.",
+    "full": "portfolio/full/24_reports_3_live_v5.png",
+    "preview": "portfolio/preview/24_reports_3_live_v5.png"
+  }
+]

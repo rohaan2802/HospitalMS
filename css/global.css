@@ -793,6 +793,23 @@ body.light-mode .filter-chip.active {
 }
 
 /* ── Back to top ── */
+.api-demo-notice {
+  margin: 0 0 1.1rem;
+  padding: .8rem 1rem;
+  border: 1px solid #d8a342;
+  border-left: 5px solid #f3bc52;
+  border-radius: 10px;
+  background: #3b2b18;
+  color: #fff4dd;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.light-mode .api-demo-notice {
+  background: #fff5de;
+  color: #573b12;
+}
+
 #backToTop {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));

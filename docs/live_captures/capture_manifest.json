@@ -1,0 +1,104 @@
+{
+  "source": "https://rohaan2802.alwaysdata.net/",
+  "pages": [
+    {
+      "page": "index",
+      "url": "https://rohaan2802.alwaysdata.net/index.html",
+      "status": 200,
+      "captures": [
+        "index_1.png",
+        "index_2.png",
+        "index_3.png"
+      ],
+      "captured_at_utc": "2026-11-30T19:28:50.711295+00:00"
+    },
+    {
+      "page": "patients",
+      "url": "https://rohaan2802.alwaysdata.net/patients.html",
+      "status": 200,
+      "captures": [
+        "patients_1.png",
+        "patients_2.png",
+        "patients_3.png"
+      ],
+      "captured_at_utc": "2026-11-30T19:28:50.711295+00:00"
+    },
+    {
+      "page": "doctors",
+      "url": "https://rohaan2802.alwaysdata.net/doctors.html",
+      "status": 200,
+      "captures": [
+        "doctors_1.png",
+        "doctors_2.png",
+        "doctors_3.png"
+      ],
+      "captured_at_utc": "2026-11-30T19:28:50.711295+00:00"
+    },
+    {
+      "page": "nurses",
+      "url": "https://rohaan2802.alwaysdata.net/nurses.html",
+      "status": 200,
+      "captures": [
+        "nurses_1.png",
+        "nurses_2.png",
+        "nurses_3.png"
+      ],
+      "captured_at_utc": "2026-11-30T19:28:50.711295+00:00"
+    },
+    {
+      "page": "wards",
+      "url": "https://rohaan2802.alwaysdata.net/wards.html",
+      "status": 200,
+      "captures": [
+        "wards_1.png",
+        "wards_2.png",
+        "wards_3.png"
+      ],
+      "captured_at_utc": "2026-11-30T19:28:50.711295+00:00"
+    },
+    {
+      "page": "complaints",
+      "url": "https://rohaan2802.alwaysdata.net/complaints.html",
+      "status": 200,
+      "captured_at_utc": "2026-11-30T21:10:20.883570+00:00",
+      "captures": [
+        "complaints_1.png",
+        "complaints_2.png",
+        "complaints_3.png"
+      ],
+      "states": [
+        "complaint code lookup",
+        "mobile treatment lookup",
+        "log treatment form"
+      ]
+    },
+    {
+      "page": "reviews",
+      "url": "https://rohaan2802.alwaysdata.net/reviews.html",
+      "status": 200,
+      "captures": [
+        "reviews_1.png",
+        "reviews_2.png",
+        "reviews_3.png"
+      ],
+      "captured_at_utc": "2026-11-30T19:28:50.711295+00:00"
+    },
+    {
+      "page": "reports",
+      "url": "https://rohaan2802.alwaysdata.net/reports.html",
+      "status": 200,
+      "captured_at_utc": "2026-11-30T21:09:50.589753+00:00",
+      "captures": [
+        "reports_1.png",
+        "reports_2.png",
+        "reports_3.png"
+      ],
+      "states": [
+        "consultant teams",
+        "mobile report controls",
+        "staff position counts"
+      ]
+    }
+  ],
+  "updated_at_utc": "2026-11-30T21:10:21.392436+00:00"
+}

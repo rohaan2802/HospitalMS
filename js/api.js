@@ -1,6 +1,6 @@
 /* Shared API helpers */
 const API = (() => {
-  function fallbackFor(url, method = 'GET') {
+  function fallbackFor(url) {
     const lower = String(url).toLowerCase();
 
     if (lower.includes('dashboard.php')) {
@@ -122,14 +122,23 @@ const API = (() => {
       return [];
     }
 
-    if (method !== 'GET') {
-      return { ok: true };
-    }
-
     return {};
   }
 
+  function useReadOnlyDemo(url) {
+    if (typeof document !== 'undefined' && !document.getElementById('apiDemoNotice')) {
+      const notice = document.createElement('div');
+      notice.id = 'apiDemoNotice';
+      notice.className = 'api-demo-notice';
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'Sample data is shown because the live API is unavailable. Saving changes requires PHP and MySQL.';
+      (document.querySelector('.main-content') || document.body).prepend(notice);
+    }
+    return fallbackFor(url);
+  }
+
   async function request(url, options = {}) {
+    const method = (options.method || 'GET').toUpperCase();
     try {
       const response = await fetch(url, {
         headers: { 'Content-Type': 'application/json' },
@@ -154,15 +163,13 @@ const API = (() => {
         (!isJsonResponse && Object.keys(payload).length === 0);
 
       if (shouldFallback) {
-        const fallback = fallbackFor(url, options.method || 'GET');
-        if (fallback !== undefined) return fallback;
+        if (method === 'GET') return useReadOnlyDemo(url);
         const message = payload.error || `Request failed: ${response.status}`;
         throw new Error(message);
       }
       return payload.data ?? payload;
     } catch (error) {
-      const fallback = fallbackFor(url, options.method || 'GET');
-      if (fallback !== undefined) return fallback;
+      if (method === 'GET') return useReadOnlyDemo(url);
       throw error;
     }
   }

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital_MS | Project case study</title>
+<meta name="description" content="Hospital management database project, PHP API, MySQL schema and 24 live browser captures.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portfolio/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hospital-case-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<script src="portfolio/main.js" defer>
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="#top">✚ Hospital_MS</a>
+<nav id="nav" aria-label="Sections">@@NAV@@
+</nav>
+<button id="theme" type="button" aria-label="Switch theme">
+</button>
+<button id="menu" type="button" aria-label="Open menu" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg>
+</button>
+</header>
+<main id="main">
+<section class="hero">
+<div>
+<p class="eyebrow">Database lab · PHP + MySQL</p>
+<h1>Hospital operations, from schema to screen.</h1>
+<p>Explore the relational model, working application files and recorded evidence for a multi-page hospital management project.</p>
+<div class="badges">@@BADGES@@</div>
+<a class="button" href="#gallery">Explore 24 figures</a>
+</div>
+<img src="portfolio/preview/01_index_1_live_v5.png" width="960" height="600" alt="Recorded desktop dashboard">
+</section>
+<section id="links">
+<h2>Live Links</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository</td>
+<td>
+<a href="@@REPO@@">@@REPO@@</a>
+</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>
+<a href="@@PAGES@@">@@PAGES@@</a>
+</td>
+</tr>
+<tr>
+<td>Live application</td>
+<td>
+<a href="@@RESOURCE@@">@@RESOURCE@@</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="contents">
+<h2>Contents</h2>
+<ol>@@CONTENTS@@</ol>
+</section>@@SECTIONS@@<section id="gallery">
+<h2>Evidence Gallery</h2>
+<p>24 screenshots captured from the deployed Alwaysdata site: desktop, mobile and interaction views across eight pages. Previews focus on working areas for readability; open a figure for the complete capture. Original page addresses are recorded in the capture manifest.</p>
+<div class="filters">
+<label>Search figures<input id="search" type="search" placeholder="Search title, source or topic">
+</label>
+<label>Category<select id="category">
+<option>All</option>
+<option>dashboard</option>
+<option>patients</option>
+<option>doctors</option>
+<option>nurses</option>
+<option>wards</option>
+<option>complaints</option>
+<option>reviews</option>
+<option>reports</option>
+</select>
+</label>
+</div>
+<p id="count" aria-live="polite">
+</p>
+<div class="gallery">@@CARDS@@</div>
+<p id="empty" hidden>No matching figures.</p>
+</section>
+@@AUTHOR@@
+<footer>
+<strong>Mohammad Rohaan</strong>
+<p>BS Computer Science · FAST-NUCES</p>
+<a href="@@REPO@@">Project source</a>
+</footer>
+</main>
+<button id="back-top" type="button" aria-label="Back to top" hidden>
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M12 1.5 1.5 12h5.25v10.5h10.5V12h5.25L12 1.5Z"/>
+</svg>
+</button>
+<dialog id="viewer" aria-labelledby="viewer-title">
+<div class="controls">
+<button id="previous" type="button" aria-label="Previous figure">←</button>
+<button id="zoom" type="button" aria-pressed="false">Zoom</button>
+<a id="full" target="_blank" rel="noopener">Full image</a>
+<button id="next" type="button" aria-label="Next figure">→</button>
+<button id="close" type="button" aria-label="Close">×</button>
+</div>
+<div class="image-wrap">
+<img id="viewer-image" alt="">
+</div>
+<h2 id="viewer-title">
+</h2>
+<p id="viewer-caption">
+</p>
+</dialog>
+<script type="application/json" id="figure-data">@@FIGURES@@</script>
+</body>
+</html>
