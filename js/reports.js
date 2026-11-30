@@ -52,6 +52,20 @@
     }
   }
 
+  // Show dd/mm/yyyy fake placeholder on empty date fields
+  function syncDatePlaceholder(input) {
+    const wrap = input && input.closest('.date-input-wrap');
+    if (!wrap) return;
+    wrap.dataset.empty = input.value ? '0' : '1';
+  }
+  [fromDate, toDate].forEach((input) => {
+    if (!input) return;
+    syncDatePlaceholder(input);
+    input.addEventListener('input', () => syncDatePlaceholder(input));
+    input.addEventListener('change', () => syncDatePlaceholder(input));
+    input.addEventListener('blur', () => syncDatePlaceholder(input));
+  });
+
   document.getElementById('runReportBtn').addEventListener('click', () => runReport(true));
   runReport(false);
 
