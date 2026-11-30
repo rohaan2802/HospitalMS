@@ -74,7 +74,10 @@ for target in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', site):
         assert target[1:] in ids, target
     else:
         assert (DOCS / parsed.path).resolve().exists(), target
-for target in ("portfolio/style.css", "portfolio/main.js", "../favicon.svg"):
+icon_href = re.search(r'<link rel="icon" href="([^"]+)"', site).group(1)
+assert icon_href == "favicon.svg?v=2"
+assert ".." not in urlsplit(icon_href).path
+for target in ("portfolio/style.css", "portfolio/main.js", urlsplit(icon_href).path):
     assert (DOCS / target).resolve().exists(), target
 print("Static checks passed: 24 live captures, dimensions, parity and three links.")
 
