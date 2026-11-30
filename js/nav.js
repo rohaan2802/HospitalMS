@@ -77,4 +77,25 @@
       e.target.closest('.modal-overlay').classList.remove('open');
     }
   });
+
+  // back to top (clear arrow, responsive)
+  if (!document.getElementById('backToTop')) {
+    const btnTop = document.createElement('button');
+    btnTop.id = 'backToTop';
+    btnTop.type = 'button';
+    btnTop.setAttribute('aria-label', 'Back to top');
+    btnTop.title = 'Back to top';
+    btnTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5l-7 8h4.5v6h5v-6H19l-7-8z" fill="currentColor"/></svg>';
+    document.body.appendChild(btnTop);
+
+    const toggleTop = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      btnTop.classList.toggle('visible', y > 280);
+    };
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();
+    btnTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();
