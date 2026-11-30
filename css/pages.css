@@ -90,3 +90,68 @@
 /* ── Confirm dialog ── */
 .confirm-body { font-size: 0.9rem; color: var(--text-2); line-height: 1.6; margin-bottom: 1.5rem; }
 .confirm-name { color: var(--text); font-weight: 600; }
+
+/* ── Reports query filters ── */
+.reports-query-card {
+  max-width: 100%;
+  min-width: 0;
+}
+.reports-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(240px, 2.2fr) repeat(5, minmax(150px, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+  margin-bottom: 0;
+}
+.reports-filter-bar > * {
+  width: 100%;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.reports-filter-bar select,
+.reports-filter-bar input {
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.875rem;
+}
+.reports-filter-bar input::placeholder {
+  opacity: 1;
+  color: var(--text-3);
+}
+
+@media (max-width: 1100px) {
+  .reports-query-card {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reports-filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    width: max-content;
+    min-width: 100%;
+    padding-bottom: 0.25rem;
+  }
+  .reports-filter-bar select {
+    flex: 0 0 280px;
+    min-width: 280px;
+    max-width: none !important;
+  }
+  .reports-filter-bar input {
+    flex: 0 0 170px;
+    min-width: 170px;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-filter-bar select {
+    flex-basis: 260px;
+    min-width: 260px;
+  }
+  .reports-filter-bar input {
+    flex-basis: 160px;
+    min-width: 160px;
+  }
+}
